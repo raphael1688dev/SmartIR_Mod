@@ -12,9 +12,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Oldest supported (manifest minimum) and newest. The newest is the
-        # newest 2026.12 beta until 2026.12.0 is released.
-        homeassistant: ["2026.11.0", "2026.12.0b3"]
+        # Oldest supported (manifest minimum) and newest. The newest may be a
+        # beta of the next minor release until that release is out.
+        homeassistant: ["2026.11.0", "2026.12.0"]
     name: HA ${{ matrix.homeassistant }}
     steps:
       - uses: actions/checkout@v7
