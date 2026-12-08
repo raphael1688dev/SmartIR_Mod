@@ -9,7 +9,7 @@ Versions use `YYYYMMDDrN` format set in `manifest.json`.
 ## Unreleased
 
 ### Tests / CI
-- **tests.yml** — Latest Home Assistant in the CI matrix: 2026.11.1 → 2026.11.2 → 2026.11.3 → 2026.12.0b2 → 2026.12.0b3 → 2026.12.0 (2026.11.0 stays as the minimum).
+- **tests.yml** — Latest Home Assistant in the CI matrix: 2026.11.1 → 2026.11.2 → 2026.11.3 → 2026.12.0b2 → 2026.12.0b3 → 2026.12.0 → 2026.12.1 (2026.11.0 stays as the minimum).
 
 ### Verified
 - 30 tests pass on Home Assistant 2026.11.2. The 2026.11.1 → 2026.11.2 changes in code this integration uses (MQTT unsubscribe across an MQTT entry reload, MQTT discovery unique-id handling, a config validation log message) need no changes here.
@@ -17,6 +17,7 @@ Versions use `YYYYMMDDrN` format set in `manifest.json`.
 - 30 tests pass on Home Assistant 2026.12.0b2, also with Python deprecation warnings turned into errors. A full review of 2026.12.0b0 against the Home Assistant modules this integration uses found no needed changes; it removed `MediaPlayerState.STANDBY`, moved the climate `temperature_unit` to capability attributes and dropped the light `min/max_color_temp_kelvin` fallback for `None`, none of which this integration relies on. From b0 to b2, MQTT publishing raises an error while the MQTT client is not set up, which the MQTT controller already passes on as a failed send.
 - 30 tests pass on Home Assistant 2026.12.0b3. The b2 → b4 changes in code this integration uses (MQTT retained-message caching per encoding, MQTT YAML repair issues, deprecated constants warned once per caller, a `capabilities` filter for entity selectors) need no changes here. 2026.12.0b4 is not on PyPI yet, so the tests have not run on it.
 - 30 tests pass on Home Assistant 2026.12.0. Its changes since 2026.12.0b4 near this integration (the Marketplace keeping the `hacs.json` name of repositories that are not installed, the media player volume intent also matching players that only step the volume) need no changes here.
+- 30 tests pass on Home Assistant 2026.12.1. Its changes near this integration (MQTT skipping wildcard subscriptions that were removed while waiting for the broker, the light `brightness_step` minimum in the UI, the `infrared` library version) need no changes here.
 
 ---
 
