@@ -177,6 +177,15 @@ python3.14 -m venv .venv
 
 They build an entity from every device code file and check behaviour that has regressed before: sensor listeners released on reload, failed sends not changing climate state or publishing multi-HA intents, intents carrying the new state, and options that can clear a sensor. They do not talk to real IR hardware or an MQTT broker.
 
+`scripts/check_codes.py` reports device code files that cannot send every command a user can select (missing mode / fan / temperature combinations, empty commands, values the controller cannot send). Run it with the same environment:
+
+```bash
+.venv/bin/python scripts/check_codes.py
+.venv/bin/python scripts/check_codes.py -v codes/climate/1262.json
+```
+
+Many files inherited from upstream are incomplete; see the script's docstring for what counts. Valid commands are not proof that an appliance understands them.
+
 ---
 
 ## Credits

@@ -8,6 +8,9 @@ Versions use `YYYYMMDDrN` format set in `manifest.json`.
 
 ## Unreleased
 
+### Added
+- **scripts/check_codes.py** — Reports device code files that cannot send every command a user can select: missing climate mode / fan / temperature or fan direction / speed combinations, empty commands, and values the controller cannot send (checked with this integration's own controller code). Works on another copy of `codes/` too, for comparing an upstream sync. Currently 68 of 512 files are incomplete, all inherited from upstream. `tests/test_check_codes.py` covers it, including that every file in `codes/` loads and that climate 1080, 1089 and 1090 are complete. Ruff now also checks `scripts/`.
+
 ### Changed — upstream device code sync
 Synced device codes and docs from upstream `smartHomeHub/SmartIR` master (`cab2eae`, 2026-12-25, just after upstream released 1.18.3). Device codes are downloaded from this repository's `main` branch, so this needs no release; codes that a Home Assistant installation has already downloaded are not replaced automatically.
 - **24 existing climate codes** updated to upstream's latest version, only where this fork's copy was identical to upstream's previous version: 1261, 1262, 1264, 1385, 1391, 1394, 1601, 1602, 1604, 1781, 1941, 1945, 1961, 1962, 1963, 2060, 2160, 2220, 2420, 2520, 3320, 3360, 3380, 8800. Most replace the invalid operation mode `fan` with `fan_only`; 1262 renames the fan mode `med` to `mid`; 1945, 2160 and 3380 add missing commands; 1962 fixes Base64 padding. None of the 24 has more missing or unsendable mode / fan / temperature combinations than before. Upstream's fix for 1541 matches this fork's earlier fix. Fork-specific codes (climate 1080, 1089, 1090) are untouched. Not tested on real devices.
