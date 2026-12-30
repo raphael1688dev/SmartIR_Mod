@@ -8,8 +8,14 @@ Versions use `YYYYMMDDrN` format set in `manifest.json`.
 
 ## Unreleased
 
+### Changed — upstream device code sync
+Synced device codes and docs from upstream `smartHomeHub/SmartIR` master (`cab2eae`, 2026-12-25, just after upstream released 1.18.3). Device codes are downloaded from this repository's `main` branch, so this needs no release; codes that a Home Assistant installation has already downloaded are not replaced automatically.
+- **24 existing climate codes** updated to upstream's latest version, only where this fork's copy was identical to upstream's previous version: 1261, 1262, 1264, 1385, 1391, 1394, 1601, 1602, 1604, 1781, 1941, 1945, 1961, 1962, 1963, 2060, 2160, 2220, 2420, 2520, 3320, 3360, 3380, 8800. Most replace the invalid operation mode `fan` with `fan_only`; 1262 renames the fan mode `med` to `mid`; 1945, 2160 and 3380 add missing commands; 1962 fixes Base64 padding. None of the 24 has more missing or unsendable mode / fan / temperature combinations than before. Upstream's fix for 1541 matches this fork's earlier fix. Fork-specific codes (climate 1080, 1089, 1090) are untouched. Not tested on real devices.
+- **docs/** — Applied upstream's updates to `CLIMATE.md`, `FAN.md`, `LIGHT.md` and `MEDIA_PLAYER.md` (current ESPHome `actions:` syntax with `carrier_frequency`, codebook limitation notes, the 8800 table row, `colorTemperature` key name). Added upstream's new `CODE_FORMAT.md`, checked against this fork's controllers and platforms; its upstream contribution-policy paragraph is replaced by a note on this fork's MQTT codes. `docs/README.md` links it and now says Home Assistant 2026.11+.
+- Upstream 1.18.3's Python changes (persistent notification API, `native_*` climate temperatures, `distutils` removal in the updater, a startup minimum-version check) are already covered in this fork or do not apply: the updater was removed, and the minimum version is enforced by `manifest.json` and `hacs.json`.
+
 ### Tests / CI
-- **tests.yml** — Latest Home Assistant in the CI matrix: 2026.11.1 → 2026.11.2 → 2026.11.3 → 2026.12.0b2 → 2026.12.0b3 → 2026.12.0 → 2026.12.1 → 2026.12.2 (2026.11.0 stays as the minimum).
+- **tests.yml** — Latest Home Assistant in the CI matrix: 2026.11.1 → 2026.11.2 → 2026.11.3 → 2026.12.0b2 → 2026.12.0b3 → 2026.12.0 → 2026.12.1 → 2026.12.2 → 2026.12.4 (2026.11.0 stays as the minimum).
 
 ### Verified
 - 30 tests pass on Home Assistant 2026.11.2. The 2026.11.1 → 2026.11.2 changes in code this integration uses (MQTT unsubscribe across an MQTT entry reload, MQTT discovery unique-id handling, a config validation log message) need no changes here.
@@ -19,6 +25,7 @@ Versions use `YYYYMMDDrN` format set in `manifest.json`.
 - 30 tests pass on Home Assistant 2026.12.0. Its changes since 2026.12.0b4 near this integration (the Marketplace keeping the `hacs.json` name of repositories that are not installed, the media player volume intent also matching players that only step the volume) need no changes here.
 - 30 tests pass on Home Assistant 2026.12.1. Its changes near this integration (MQTT skipping wildcard subscriptions that were removed while waiting for the broker, the light `brightness_step` minimum in the UI, the `infrared` library version) need no changes here.
 - 30 tests pass on Home Assistant 2026.12.2. Its changes near this integration (MQTT discovery and device registry cleanup, the ESPHome voice satellite volume) need no changes here.
+- 30 tests pass on Home Assistant 2026.12.4, which includes 2026.12.3. Their changes near this integration (Broadlink leaving learning mode after a failed RF learn, MQTT discovery registry hooks and the MQTT light setup form, Xiaomi Miio network errors while polling, the Marketplace ordering releases by date) need no changes here.
 
 ---
 
