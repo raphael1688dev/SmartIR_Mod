@@ -76,3 +76,36 @@ async def test_ha_has_the_apis_we_rely_on():
     assert hasattr(ConfigEntries, "async_unload_platforms_or_raise")
     assert hasattr(ClimateEntity, "native_temperature_unit")
     assert hasattr(Entity, "async_entity_id_changed")
+
+
+def test_no_deprecated_home_assistant_imports():
+    """Every name imported from homeassistant is a real member of its module.
+
+    Home Assistant keeps deprecated constants importable through a module
+    __getattr__ that logs a warning asking users to report it to the custom
+    integration's author, and removes them later (for example the climate and
+    light ATTR_* constants, deprecated in 2027.1 for removal in 2028.2).
+    """
+    import ast
+    import importlib
+
+    from common import REPO
+
+    deprecated = []
+    for path in sorted((REPO / "custom_components" / "smartir").glob("*.py")):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if not (
+                isinstance(node, ast.ImportFrom)
+                and node.module
+                and node.module.startswith("homeassistant")
+            ):
+                continue
+            module = importlib.import_module(node.module)
+            for alias in node.names:
+                if alias.name in vars(module):
+                    continue
+                try:  # a submodule, e.g. `from homeassistant.components import mqtt`
+                    importlib.import_module(f"{node.module}.{alias.name}")
+                except ImportError:
+                    deprecated.append(f"{path.name}:{node.lineno} {node.module}.{alias.name}")
+    assert deprecated == []

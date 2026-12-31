@@ -9,13 +9,17 @@ import aiofiles
 import voluptuous as vol
 
 from homeassistant.components.light import (
-    ATTR_BRIGHTNESS,
-    ATTR_COLOR_TEMP_KELVIN,
     DEFAULT_MAX_KELVIN,
     DEFAULT_MIN_KELVIN,
     ColorMode,
     LightEntity,
     PLATFORM_SCHEMA as LIGHT_PLATFORM_SCHEMA,
+)
+# The ATTR_* constants are deprecated since HA 2027.1 (removed in 2028.2);
+# these enums exist since 2026.11 with the same values.
+from homeassistant.components.light.const import (
+    LightEntityStateAttribute,
+    LightServiceArgument,
 )
 from homeassistant.config_entries import ConfigEntry, SOURCE_IMPORT
 from homeassistant.const import (
@@ -274,11 +278,11 @@ class SmartIRLight(SmartIRIntentMixin, LightEntity, RestoreEntity):
             if last_state.state in (STATE_ON, STATE_OFF):
                 self._power = last_state.state
 
-            restored_brightness = last_state.attributes.get(ATTR_BRIGHTNESS)
+            restored_brightness = last_state.attributes.get(LightEntityStateAttribute.BRIGHTNESS)
             if isinstance(restored_brightness, int) and 0 <= restored_brightness <= 255:
                 self._brightness = restored_brightness
 
-            restored_colortemp = last_state.attributes.get(ATTR_COLOR_TEMP_KELVIN)
+            restored_colortemp = last_state.attributes.get(LightEntityStateAttribute.COLOR_TEMP_KELVIN)
             if (
                 isinstance(restored_colortemp, int)
                 and self._colortemps
@@ -356,10 +360,10 @@ class SmartIRLight(SmartIRIntentMixin, LightEntity, RestoreEntity):
             did_something = True
             await self.send_command(CMD_POWER_ON)
 
-        if ATTR_COLOR_TEMP_KELVIN in params and ColorMode.COLOR_TEMP == self._support_color_mode:
+        if LightServiceArgument.COLOR_TEMP_KELVIN in params and ColorMode.COLOR_TEMP == self._support_color_mode:
             cmd, steps, new_colortemp = _stepwise_command(
                 self._colortemp,
-                params.get(ATTR_COLOR_TEMP_KELVIN),
+                params.get(LightServiceArgument.COLOR_TEMP_KELVIN),
                 self._colortemps,
                 cmd_increase=CMD_COLORMODE_COLDER,
                 cmd_decrease=CMD_COLORMODE_WARMER,
@@ -373,8 +377,8 @@ class SmartIRLight(SmartIRIntentMixin, LightEntity, RestoreEntity):
                 did_something = True
                 await self.send_command(cmd, steps)
 
-        if ATTR_BRIGHTNESS in params and self._support_brightness:
-            if params.get(ATTR_BRIGHTNESS) == 1 and CMD_NIGHTLIGHT in self._commands:
+        if LightServiceArgument.BRIGHTNESS in params and self._support_brightness:
+            if params.get(LightServiceArgument.BRIGHTNESS) == 1 and CMD_NIGHTLIGHT in self._commands:
                 self._brightness = 1
                 self._power = STATE_ON
                 did_something = True
@@ -383,7 +387,7 @@ class SmartIRLight(SmartIRIntentMixin, LightEntity, RestoreEntity):
             elif self._brightnesses:
                 cmd, steps, new_brightness = _stepwise_command(
                     self._brightness,
-                    params.get(ATTR_BRIGHTNESS),
+                    params.get(LightServiceArgument.BRIGHTNESS),
                     self._brightnesses,
                     cmd_increase=CMD_BRIGHTNESS_INCREASE,
                     cmd_decrease=CMD_BRIGHTNESS_DECREASE,

@@ -8,6 +8,9 @@ Versions use `YYYYMMDDrN` format set in `manifest.json`.
 
 ## Unreleased
 
+### Fixed
+- **climate.py, light.py** — Stopped importing constants that Home Assistant 2027.1 deprecates (removal in 2028.2): climate `ATTR_HVAC_MODE` and light `ATTR_BRIGHTNESS` / `ATTR_COLOR_TEMP_KELVIN`. On 2027.1 each import logs a warning asking to report it to this integration's author. They are replaced by `ClimateServiceArgument.HVAC_MODE`, `LightServiceArgument` (service call arguments) and `LightEntityStateAttribute` (restored state attributes), which exist since 2026.11 with the same values, so nothing changes on older versions.
+
 ### Added
 - **scripts/check_codes.py** — Reports device code files that cannot send every command a user can select: missing climate mode / fan / temperature or fan direction / speed combinations, empty commands, and values the controller cannot send (checked with this integration's own controller code). Works on another copy of `codes/` too, for comparing an upstream sync. Currently 68 of 512 files are incomplete, all inherited from upstream. `tests/test_check_codes.py` covers it, including that every file in `codes/` loads and that climate 1080, 1089 and 1090 are complete. Ruff now also checks `scripts/`.
 
@@ -18,7 +21,9 @@ Synced device codes and docs from upstream `smartHomeHub/SmartIR` master (`cab2e
 - Upstream 1.18.3's Python changes (persistent notification API, `native_*` climate temperatures, `distutils` removal in the updater, a startup minimum-version check) are already covered in this fork or do not apply: the updater was removed, and the minimum version is enforced by `manifest.json` and `hacs.json`.
 
 ### Tests / CI
-- **tests.yml** — Latest Home Assistant in the CI matrix: 2026.11.1 → 2026.11.2 → 2026.11.3 → 2026.12.0b2 → 2026.12.0b3 → 2026.12.0 → 2026.12.1 → 2026.12.2 → 2026.12.4 (2026.11.0 stays as the minimum).
+- **tests.yml** — Latest Home Assistant in the CI matrix: 2026.11.1 → 2026.11.2 → 2026.11.3 → 2026.12.0b2 → 2026.12.0b3 → 2026.12.0 → 2026.12.1 → 2026.12.2 → 2026.12.4 → 2027.1.0b0 (2026.11.0 stays as the minimum).
+- **test_setup.py** — `test_no_deprecated_home_assistant_imports`: every name imported from `homeassistant` must be a real module member, not one Home Assistant only serves through its deprecation `__getattr__`. It failed on 2027.1.0b0 before the fix above.
+- **tests/requirements.txt** — Added `aiohasupervisor`. From 2027.1 the MQTT integration imports `hassio` at module level (`mqtt/repairs.py`), which needs it; Home Assistant installs it as `hassio`'s requirement (MQTT lists `hassio` in `after_dependencies`), a bare `pip install homeassistant` does not.
 
 ### Verified
 - 30 tests pass on Home Assistant 2026.11.2. The 2026.11.1 → 2026.11.2 changes in code this integration uses (MQTT unsubscribe across an MQTT entry reload, MQTT discovery unique-id handling, a config validation log message) need no changes here.
@@ -29,6 +34,7 @@ Synced device codes and docs from upstream `smartHomeHub/SmartIR` master (`cab2e
 - 30 tests pass on Home Assistant 2026.12.1. Its changes near this integration (MQTT skipping wildcard subscriptions that were removed while waiting for the broker, the light `brightness_step` minimum in the UI, the `infrared` library version) need no changes here.
 - 30 tests pass on Home Assistant 2026.12.2. Its changes near this integration (MQTT discovery and device registry cleanup, the ESPHome voice satellite volume) need no changes here.
 - 30 tests pass on Home Assistant 2026.12.4, which includes 2026.12.3. Their changes near this integration (Broadlink leaving learning mode after a failed RF learn, MQTT discovery registry hooks and the MQTT light setup form, Xiaomi Miio network errors while polling, the Marketplace ordering releases by date) need no changes here.
+- 44 tests pass on Home Assistant 2026.11.0, 2026.12.4 and 2027.1.0b0. A full review of 2027.1.0b0 against the Home Assistant modules this integration uses found the deprecated constants fixed above and no other needed change: no `@final` member is overridden; `RestoreEntity`, `async_track_state_change_event`, service calls and the config entry setup / unload / options flow APIs this integration uses behave as before (new: config entries whose data can't be stored as JSON, or that share a unique id with another entry, are backed up and removed at startup; options flows abort for entries that are not migrated, which does not apply to this integration's version 1 entries). The MQTT integration now always connects with MQTT 5 (3.1 / 3.1.1 support and the automatic upgrade are gone), so MQTT controllers need a broker that supports MQTT 5.
 
 ---
 

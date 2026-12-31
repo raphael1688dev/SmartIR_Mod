@@ -1,6 +1,10 @@
 # Test dependencies. Install Home Assistant itself separately, at the version
-# under test, e.g.: pip install homeassistant==2026.12.4 -r tests/requirements.txt
+# under test, e.g.: pip install homeassistant==2027.1.0b0 -r tests/requirements.txt
 aiofiles>=24.1.0
 paho-mqtt==2.1.0
+# HA 2027.1+ mqtt imports hassio (mqtt/repairs.py); HA installs this as hassio's
+# requirement, a bare `pip install homeassistant` does not. Match
+# homeassistant/package_constraints.txt of the newest version under test.
+aiohasupervisor==0.12.0
 pytest==9.2.0
 pytest-asyncio==1.4.1.post1
