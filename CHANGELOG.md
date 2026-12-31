@@ -6,7 +6,7 @@ Versions use `YYYYMMDDrN` format set in `manifest.json`.
 
 ---
 
-## Unreleased
+## 20261231r0 — Home Assistant 2027.1 deprecations (2026-12-31)
 
 ### Fixed
 - **climate.py, light.py** — Stopped importing constants that Home Assistant 2027.1 deprecates (removal in 2028.2): climate `ATTR_HVAC_MODE` and light `ATTR_BRIGHTNESS` / `ATTR_COLOR_TEMP_KELVIN`. On 2027.1 each import logs a warning asking to report it to this integration's author. They are replaced by `ClimateServiceArgument.HVAC_MODE`, `LightServiceArgument` (service call arguments) and `LightEntityStateAttribute` (restored state attributes), which exist since 2026.11 with the same values, so nothing changes on older versions.
