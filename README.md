@@ -42,7 +42,7 @@ Home Assistant 2026.11 replaced HACS with the built-in **Marketplace**. It reads
 2. Install **SmartIR(Mod)**
 3. Restart Home Assistant
 
-Pre-releases only show up when the repository's **Pre-release** switch is on.
+To install a pre-release, open the **SmartIR(Mod)** page in the Marketplace and use its menu: **Install another version** lists every version, including pre-releases, straight from GitHub; **Include pre-releases** also offers them as updates from then on.
 
 ### Manual
 

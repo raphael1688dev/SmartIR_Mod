@@ -6,6 +6,16 @@ Versions use `YYYYMMDDrN` format set in `manifest.json`.
 
 ---
 
+## Unreleased
+
+### Fixed
+- **strings.json, translations** — The options form said the sync topic ends in `<unique_id>`; it ends in `<intent_id>` (derived from the platform, device code and controller data). The text now also says that the topic base must be the same on every Home Assistant instance.
+
+### Docs
+- **README.md** — Corrected how to install a pre-release: through the repository page menu in the Marketplace (**Install another version** or **Include pre-releases**). The **Pre-release** switch entity it mentioned is disabled by default, and turning it on does not fetch the versions again.
+
+---
+
 ## 20261231r0 — Home Assistant 2027.1 deprecations (2026-12-31)
 
 ### Fixed

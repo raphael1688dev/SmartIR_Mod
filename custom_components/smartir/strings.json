@@ -74,7 +74,7 @@
         },
         "data_description": {
           "enable_intent_sync": "When enabled, this entity publishes its state to a retained MQTT topic after each command, and updates from messages from other HA instances. Requires the MQTT integration. Each entry gets its own UUID used as the publish source to prevent loops.",
-          "intent_topic_base": "Topic prefix; the full topic becomes <base>/<unique_id>."
+          "intent_topic_base": "Topic prefix; use the same one on every HA instance. The full topic becomes <base>/<intent_id>, where intent_id is derived from the platform, device code and controller data."
         }
       }
     }
